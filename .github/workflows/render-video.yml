@@ -26,7 +26,8 @@ jobs:
           npx remotion browser ensure
 
       - name: Videoyu Render Et (CPU)
-        run: npx remotion render src/index.ts MainVideo out/video.mp4 --codec=h264 --gl=swiftshader
+        run:  mkdir -p src public && cp index.ts Root.tsx MainVideo.tsx src/ && cp bg.png room.png public/ && npx remotion render src/index.ts MainVideo out/video.mp4 --codec=h264 --gl=swiftshader
+                     
         
         
           
