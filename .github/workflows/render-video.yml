@@ -1,0 +1,36 @@
+name: Remotion Video Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Render edilecek sahne (Composition) ID'si"
+        required: true
+        default: "MainVideo"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu İndir
+        uses: actions/checkout@v4
+
+      - name: Node.js Kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Paketleri ve Chromium Kur
+        run: |
+          npm install
+          npx remotion browser ensure
+
+      - name: Videoyu Render Et (CPU)
+        run: |
+          npx remotion render ${{ inputs.composition }} out/video.mp4 --codec=h264 --gl=swiftshader
+
+      - name: MP4 Dosyasını Yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: hazir-video
+          path: out/video.mp4
