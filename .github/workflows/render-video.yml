@@ -26,9 +26,9 @@ jobs:
           npx remotion browser ensure
 
       - name: Videoyu Render Et (CPU)
-        run: |
-          npx remotion render $          npx remotion render src/index.ts ${{ inputs.composition }} out/video.mp4 --codec=h264 --gl=swiftshader
-          {{ inputs.composition }} out/video.mp4 --codec=h264 --gl=swiftshader
+        run: |          npx remotion render src/index.ts MainVideo out/video.mp4 --codec=h264 --gl=swiftshader
+        
+          
 
       - name: MP4 Dosyasını Yükle
         uses: actions/upload-artifact@v4
