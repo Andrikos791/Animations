@@ -27,7 +27,8 @@ jobs:
 
       - name: Videoyu Render Et (CPU)
         run: |
-          npx remotion render ${{ inputs.composition }} out/video.mp4 --codec=h264 --gl=swiftshader
+          npx remotion render $          npx remotion render src/index.ts ${{ inputs.composition }} out/video.mp4 --codec=h264 --gl=swiftshader
+          {{ inputs.composition }} out/video.mp4 --codec=h264 --gl=swiftshader
 
       - name: MP4 Dosyasını Yükle
         uses: actions/upload-artifact@v4
